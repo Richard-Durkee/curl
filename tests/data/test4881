@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="US-ASCII"?>
+<testcase>
+<info>
+<keywords>
+HTTP
+HTTP GET
+CURLOPT_CONNECTEDFUNCTION
+libtest
+</keywords>
+</info>
+
+<reply>
+<data crlf="headers">
+HTTP/1.1 200 OK
+Content-Length: 6
+Content-Type: text/plain
+
+hello
+</data>
+</reply>
+
+<client>
+<server>
+http
+</server>
+<name>
+CURLOPT_CONNECTEDFUNCTION rejects the first address, the second is used
+</name>
+<tool>
+lib4880
+</tool>
+<command>
+- reject-first %HTTPPORT %TESTNUMBER
+</command>
+</client>
+
+<verify>
+<stdout>
+connected callback #1: reject
+connected callback #2: accept
+hello
+result: 0
+</stdout>
+
+</verify>
+</testcase>

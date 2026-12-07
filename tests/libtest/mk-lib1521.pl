@@ -307,6 +307,7 @@ static curl_hstsread_callback hstsreadcb;
 static curl_hstswrite_callback hstswritecb;
 static curl_resolver_start_callback resolver_start_cb;
 static curl_prereq_callback prereqcb;
+static curl_connected_callback connectedcb;
 static curl_conv_callback conv_from_network_cb;
 static curl_conv_callback conv_to_network_cb;
 static curl_conv_callback conv_from_utf8_cb;

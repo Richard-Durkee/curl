@@ -150,6 +150,8 @@ man_MANS =                                      \
   CURLOPT_CLOSESOCKETFUNCTION.3                 \
   CURLOPT_CONNECT_ONLY.3                        \
   CURLOPT_CONNECT_TO.3                          \
+  CURLOPT_CONNECTEDDATA.3                       \
+  CURLOPT_CONNECTEDFUNCTION.3                   \
   CURLOPT_CONNECTTIMEOUT.3                      \
   CURLOPT_CONNECTTIMEOUT_MS.3                   \
   CURLOPT_CONV_FROM_NETWORK_FUNCTION.3          \

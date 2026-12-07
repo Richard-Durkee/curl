@@ -510,6 +510,18 @@ typedef int (*curl_prereq_callback)(void *clientp,
    request */
 #define CURL_PREREQFUNC_ABORT 1
 
+/* This is the CURLOPT_CONNECTEDFUNCTION callback prototype. It is called when
+   the TCP handshake with one address has completed, before TLS or any
+   protocol traffic on that socket. */
+typedef int (*curl_connected_callback)(void *clientp,
+                                       curl_socket_t curlfd);
+
+/* Return code for when the connected callback accepts the socket */
+#define CURL_CONNECTED_OK 0
+/* Return code for when the connected callback rejects this socket. libcurl
+   closes it and continues with the next address, if there is one. */
+#define CURL_CONNECTED_REJECT 1
+
 /* All possible error codes from all sorts of curl functions. Future versions
    may return other values, stay prepared.
 
@@ -2287,6 +2299,13 @@ typedef enum {
 
   /* Space-separated list of components to sign for HTTP Message Signatures */
   CURLOPT(CURLOPT_HTTPSIG_HEADERS, CURLOPTTYPE_STRINGPOINT, 332),
+
+  /* Function that is called after a TCP connect to one address succeeded and
+     may reject that socket so that libcurl tries the next address */
+  CURLOPT(CURLOPT_CONNECTEDFUNCTION, CURLOPTTYPE_FUNCTIONPOINT, 333),
+
+  /* Data passed to the CURLOPT_CONNECTEDFUNCTION callback */
+  CURLOPT(CURLOPT_CONNECTEDDATA, CURLOPTTYPE_CBPOINT, 334),
 
   CURLOPT_LASTENTRY /* the last unused */
 } CURLoption;

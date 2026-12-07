@@ -1488,6 +1488,7 @@ static CURLcode cf_tcp_connect(struct Curl_cfilter *cf,
   struct cf_socket_ctx *ctx = cf->ctx;
   CURLcode result = CURLE_COULDNT_CONNECT;
   int rc = 0;
+  VERBOSE(bool rejected = FALSE);
 
   if(cf->connected) {
     *done = TRUE;
@@ -1552,6 +1553,26 @@ static CURLcode cf_tcp_connect(struct Curl_cfilter *cf,
       /* we are connected with TCP, awesome! */
       ctx->connected_at = *Curl_pgrs_now(data);
       set_local_ip(cf, data);
+      if(data->set.fconnected && (ctx->transport == TRNSPRT_TCP) &&
+         !CF_CONN(cf)->bits.tcp_fastopen) {
+        /* The handshake is done, TLS and the request have not started.
+         * The application may reject this address: we fail this attempt
+         * like any other failed connect and the happy eyeballs filter
+         * moves on to the next address.
+         * Not for TCP Fast Open (the connect is not complete here), nor for
+         * Unix sockets. The socket is the one to a proxy, if one is used. */
+        struct Curl_mapi_guard guard;
+        int crc;
+        CURL_CBAPI_START(&guard, data, easy_connected);
+        crc = data->set.fconnected(data->set.connected_client, ctx->sock);
+        CURL_CBAPI_END(&guard);
+        if(crc != CURL_CONNECTED_OK) {
+          VERBOSE(rejected = TRUE);
+          ctx->sockerr = 0;
+          result = CURLE_COULDNT_CONNECT;
+          goto out;
+        }
+      }
       *done = TRUE;
       cf->connected = TRUE;
       CURL_TRC_CF(data, cf, "connected on fd=%" FMT_SOCKET_T, ctx->sock);
@@ -1584,6 +1605,7 @@ out:
     infof(data, "connect to %s port %u from %s port %d failed: %s",
           ctx->ip.remote_ip, ctx->ip.remote_port,
           ctx->ip.local_ip, ctx->ip.local_port,
+          rejected ? "rejected by connected callback" :
           curlx_strerror(ctx->sockerr, buffer, sizeof(buffer)));
     *done = FALSE;
   }

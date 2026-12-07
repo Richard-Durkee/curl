@@ -35,6 +35,7 @@ curl_ioctl_callback
 curl_malloc_callback
 curl_multi_timer_callback
 curl_opensocket_callback
+curl_connected_callback
 curl_prereq_callback
 curl_progress_callback
 curl_push_callback

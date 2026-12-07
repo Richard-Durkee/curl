@@ -157,6 +157,14 @@ CURLOPT_CLOSESOCKETDATA(3)
 
 Callback for closing socket. See CURLOPT_CLOSESOCKETFUNCTION(3)
 
+## CURLOPT_CONNECTEDDATA
+
+Data pointer to pass to the connected callback. See CURLOPT_CONNECTEDDATA(3)
+
+## CURLOPT_CONNECTEDFUNCTION
+
+Callback that can reject a connected socket. See CURLOPT_CONNECTEDFUNCTION(3)
+
 ## CURLOPT_CONNECTTIMEOUT
 
 Timeout for the connection phase. See CURLOPT_CONNECTTIMEOUT(3)

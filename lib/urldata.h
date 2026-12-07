@@ -821,6 +821,9 @@ struct UserDefined {
   curl_closesocket_callback fclosesocket; /* function for closing the
                                              socket */
   void *closesocket_client;
+  curl_connected_callback fconnected; /* callback after TCP connect, may
+                                         reject the socket */
+  void *connected_client;
   curl_prereq_callback fprereq; /* pre-initial request callback */
   void *prereq_userp; /* pre-initial request user data */
 

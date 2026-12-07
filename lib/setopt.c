@@ -2344,6 +2344,9 @@ static CURLcode setopt_cptr_misc(struct Curl_easy *data, CURLoption option,
   case CURLOPT_SOCKOPTDATA:
     s->sockopt_client = ptr;
     break;
+  case CURLOPT_CONNECTEDDATA:
+    s->connected_client = ptr;
+    break;
   case CURLOPT_OPENSOCKETDATA:
     s->opensocket_client = ptr;
     break;
@@ -2657,6 +2660,13 @@ static CURLcode setopt_func(struct Curl_easy *data, CURLoption option,
      * socket callback function: called after socket() but before connect()
      */
     s->fsockopt = va_arg(param, curl_sockopt_callback);
+    break;
+
+  case CURLOPT_CONNECTEDFUNCTION:
+    /*
+     * called after the TCP connect to an address succeeded, may reject it
+     */
+    s->fconnected = va_arg(param, curl_connected_callback);
     break;
 
   case CURLOPT_OPENSOCKETFUNCTION:

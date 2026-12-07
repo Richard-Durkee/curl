@@ -124,6 +124,9 @@
         if((option) == CURLOPT_PREREQFUNCTION)                          \
           if(!curlcheck_prereq_cb(value))                               \
             Wcurl_easy_setopt_err_prereq_cb();                          \
+        if((option) == CURLOPT_CONNECTEDFUNCTION)                       \
+          if(!curlcheck_connected_cb(value))                            \
+            Wcurl_easy_setopt_err_connected_cb();                       \
         if((option) == CURLOPT_TRAILERFUNCTION)                         \
           if(!curlcheck_trailer_cb(value))                              \
             Wcurl_easy_setopt_err_trailer_cb();                         \
@@ -347,6 +350,8 @@ CURLWARNING(Wcurl_easy_setopt_err_interleave_cb,
             "curl_easy_setopt expects a curl_interleave_callback argument")
 CURLWARNING(Wcurl_easy_setopt_err_prereq_cb,
             "curl_easy_setopt expects a curl_prereq_callback argument")
+CURLWARNING(Wcurl_easy_setopt_err_connected_cb,
+            "curl_easy_setopt expects a curl_connected_callback argument")
 CURLWARNING(Wcurl_easy_setopt_err_trailer_cb,
             "curl_easy_setopt expects a curl_trailerfunc_ok argument")
 CURLWARNING(Wcurl_easy_setopt_err_error_buffer,
@@ -518,6 +523,7 @@ CURLWARNING(Wcurl_easy_getinfo_err_curl_off_t,
 #define curlcheck_cb_data_option(option)                                \
   ((option) == CURLOPT_CHUNK_DATA ||                                    \
    (option) == CURLOPT_CLOSESOCKETDATA ||                               \
+   (option) == CURLOPT_CONNECTEDDATA ||                                 \
    (option) == CURLOPT_DEBUGDATA ||                                     \
    (option) == CURLOPT_FNMATCH_DATA ||                                  \
    (option) == CURLOPT_HEADERDATA ||                                    \
@@ -955,6 +961,11 @@ typedef size_t (*Wcurl_interleave_callback2)(char *p, size_t s,
 #define curlcheck_prereq_cb(expr)                                       \
   (curlcheck_NULL(expr) ||                                              \
    curlcheck_cb_compatible((expr), curl_prereq_callback))
+
+/* evaluates to true if expr is of type curl_connected_callback */
+#define curlcheck_connected_cb(expr)                                    \
+  (curlcheck_NULL(expr) ||                                              \
+   curlcheck_cb_compatible((expr), curl_connected_callback))
 
 /* evaluates to true if expr is of type curl_trailer_callback */
 #define curlcheck_trailer_cb(expr)                                      \

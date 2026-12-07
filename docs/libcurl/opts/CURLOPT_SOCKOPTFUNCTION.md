@@ -5,6 +5,7 @@ Title: CURLOPT_SOCKOPTFUNCTION
 Section: 3
 Source: libcurl
 See-also:
+  - CURLOPT_CONNECTEDFUNCTION (3)
   - CURLOPT_OPENSOCKETFUNCTION (3)
   - CURLOPT_SEEKFUNCTION (3)
   - CURLOPT_SOCKOPTDATA (3)
@@ -62,10 +63,16 @@ The *clientp* pointer contains whatever user-defined value set using the
 CURLOPT_SOCKOPTDATA(3) function.
 
 Return *CURL_SOCKOPT_OK* from the callback on success. Return
-*CURL_SOCKOPT_ERROR* from the callback function to signal an unrecoverable
-error to the library and it closes the socket and returns
-*CURLE_COULDNT_CONNECT* for *CURLSOCKTYPE_IPCXN* and
-*CURLE_ABORTED_BY_CALLBACK* for *CURLSOCKTYPE_ACCEPT*.
+*CURL_SOCKOPT_ERROR* from the callback function to signal an error to the
+library and it closes the socket.
+
+For *CURLSOCKTYPE_ACCEPT*, the transfer fails with
+*CURLE_ABORTED_BY_CALLBACK*.
+
+For *CURLSOCKTYPE_IPCXN*, only the connect attempt for this socket fails. If
+the host has more addresses, libcurl continues with the next one. When no
+address is left, the transfer fails with the result of the last failed
+attempt, which is *CURLE_ABORTED_BY_CALLBACK* when the callback rejected it.
 
 The callback function may return *CURL_SOCKOPT_ALREADY_CONNECTED* for
 *CURLSOCKTYPE_IPCXN*, to tell libcurl that the socket is already connected and
